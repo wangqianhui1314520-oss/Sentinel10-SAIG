@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" preserveAspectRatio="none">
+<defs>
+<pattern id="tiles" width="122" height="86" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+<rect width="122" height="86" fill="#ebf0f6"/>
+<path d="M2 3h58v22H17v29H2z M66 3h44v40H82V19H66z M27 34h45v20h33v17H27z" fill="#d7e1ed" stroke="#c9d7e7"/>
+<path d="M119 0v86M0 81h122" stroke="#ffffff" stroke-width="3"/>
+</pattern>
+<pattern id="water" width="23" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0H23" stroke="#4c9fff" stroke-width="1" opacity=".18"/></pattern>
+<pattern id="trees" width="14" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)"><rect width="14" height="16" fill="#c8e9df"/><circle cx="9" cy="9" r="5" fill="#a1d7c2"/></pattern>
+<path id="river" d="M-50 385C170 350 320 345 520 235S740 75 912 30V500H-50Z"/>
+<path id="roads" d="M-19 272L753-40 M104-20L251 384 M334-40L490 284 M-40 413L475 201L821-51 M-9 100L300-26 M620-20L685 157 M50 0L195 344 M242 0L385 317 M-10 375L615 123 M547-20L603 124 M-40 209L497-10"/>
+</defs>
+<rect width="860" height="420" fill="url(#tiles)"/>
+<path d="M205 178l66-25 29 57-68 30zM455 75l78-31 27 54-79 32zM41 72l72-34 33 74-80 29z" fill="url(#trees)"/>
+<use href="#roads" stroke="#ffffff" stroke-width="12" fill="none"/>
+<use href="#roads" stroke="#d2dcea" stroke-width="1" fill="none"/>
+<use href="#river" stroke="#bbe9de" stroke-width="22" fill="#a9d9ff"/>
+<use href="#river" stroke="#79c4ed" stroke-width="3" fill="url(#water)"/>
+<path d="M-34 373C186 331 290 344 492 238S750 57 903 13" fill="none" stroke="#56bcb6" stroke-width="2.5" stroke-dasharray="9 6" opacity=".75"/>
+<path d="M520 206L734 442" stroke="#f9fdff" stroke-width="21"/>
+<path d="M520 206L734 442" stroke="#a2c9ef" stroke-width="2" stroke-dasharray="9 4"/>
+<g fill="#768fae" font-family="Microsoft YaHei" font-size="17"><text x="47" y="228" transform="rotate(-22 47 228)">同 兴 路</text><text x="268" y="116" transform="rotate(-22 268 116)">长 安 街</text><text x="435" y="212" transform="rotate(-25 435 212)">滨 江 步 道</text><text x="342" y="389" transform="rotate(-19 342 389)" font-size="22" fill="#609bc9">江　 面</text></g>
+<g transform="translate(806 68)" fill="#658bb1"><path d="M0-26 10 4 0-1-10 4Z"/><text y="23" x="-7" font-family="Arial" font-size="18">N</text></g>
+</svg>

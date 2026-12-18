@@ -1,0 +1,327 @@
+/* Welcome and guided task. The help stays in the page, not over the actions. */
+#guide {
+  color: var(--a);
+  border-color: #d7e4fd;
+  background: #f7faff;
+  font-size: 13px;
+  gap: 6px;
+}
+#guide:hover {
+  background: var(--pale);
+}
+#welcome {
+  width: min(94vw, 520px);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 24px 90px #06173835;
+}
+#welcome::backdrop {
+  background: #1023466b;
+  backdrop-filter: blur(2px);
+}
+.guideArt,
+.tourSymbol,
+.tourMap,
+.tourMap span,
+#startGuide span,
+.blank > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guideArt {
+  height: 142px;
+  background: linear-gradient(110deg, #123681, #215fe0 55%, #4287fa);
+  position: relative;
+  isolation: isolate;
+}
+.guideArt:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(river.svg) center 55% / cover;
+  opacity: 0.2;
+  mix-blend-mode: luminosity;
+  z-index: -1;
+}
+.tourMap,
+.tourSymbol {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: #fff;
+  color: #225ce0;
+  box-shadow:
+    0 9px 16px #0a339738,
+    inset 0 -4px 0 #18377312;
+  position: relative;
+}
+.tourSymbol:last-child {
+  color: #087967;
+}
+.guideArt .ico {
+  height: 35px;
+  width: 35px;
+  stroke-width: 1.55;
+}
+.tourLine {
+  width: 16%;
+  height: 0;
+  border-top: 2px dashed #dbeaffba;
+  position: relative;
+}
+.tourLine:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -55%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  border: solid white;
+  border-width: 2px 2px 0 0;
+}
+.intro {
+  padding: 27px 32px 30px;
+}
+.intro .eyebrow {
+  color: #2355ca;
+  font:
+    600 12px/1.5 'Microsoft YaHei UI',
+    sans-serif;
+  letter-spacing: 0.07em;
+  display: block;
+}
+.intro h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin: 6px 0 10px;
+}
+.intro p {
+  line-height: 1.8;
+  color: #516682;
+}
+.intro ol {
+  display: flex;
+  justify-content: space-between;
+  counter-reset: steps;
+  list-style: none;
+  padding: 0;
+  margin: 21px 0;
+  color: #36475f;
+  font-size: 13px;
+}
+.intro li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  counter-increment: steps;
+}
+.intro li:before {
+  content: counter(steps);
+  color: var(--a);
+  background: var(--pale);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font: 12px mono;
+}
+.intro .privacy {
+  padding: 12px 14px;
+  background: var(--fill);
+  border-radius: 9px;
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.intro .privacy svg {
+  margin-top: 3px;
+  color: var(--ok);
+}
+#guideError {
+  color: var(--amber);
+  margin-top: 10px;
+}
+.intro .actions {
+  margin-top: 24px;
+  justify-content: space-between;
+}
+.intro button {
+  min-height: 43px;
+  padding-inline: 20px;
+}
+#startGuide {
+  min-width: 53%;
+}
+#coach {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: #eff5ff;
+  border: 1px solid #c4d8ff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  scroll-margin: 12px;
+}
+#stepIndex {
+  background: var(--a);
+  color: white;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font: 13px mono;
+  flex: none;
+}
+#stepBody {
+  flex: 1;
+  color: #193e91;
+}
+#stepTip {
+  font-size: 13px;
+  color: #486189;
+  margin-top: 2px;
+}
+#coach button {
+  font-size: 13px;
+}
+#stepStop {
+  background: none;
+  color: #3a5d97;
+  border-color: transparent;
+}
+.cue:not(.nav) {
+  outline: 2px solid #4280ff;
+  outline-offset: 3px;
+  border-radius: 9px;
+}
+#photo.cue {
+  outline-offset: -3px;
+  border-radius: 0;
+}
+.nav.cue {
+  background: var(--pale);
+  color: var(--a);
+}
+.blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(360px, 56vh, 660px);
+  padding: 35px 16px;
+  gap: 14px;
+  text-align: center;
+}
+.blank > span {
+  height: 64px;
+  width: 64px;
+  color: var(--a);
+  background: var(--pale);
+  border-radius: 20px;
+}
+.blank > span .ico {
+  width: 33px;
+  height: 33px;
+}
+.blank p {
+  font-size: 13px;
+  line-height: 1.9;
+}
+.blank .actions {
+  margin-top: 6px;
+}
+@media (max-width: 740px) {
+  #guide {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .guideArt {
+    height: 109px;
+  }
+  .tourSymbol,
+  .tourMap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .guideArt .ico {
+    width: 27px;
+    height: 27px;
+  }
+  .intro {
+    padding: 19px;
+  }
+  .intro h2 {
+    font-size: 20px;
+  }
+  .intro ol {
+    font-size: 12px;
+    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 15px 0;
+  }
+  .intro .privacy {
+    font-size: 12px;
+  }
+  .intro .actions {
+    margin-top: 18px;
+  }
+  .intro button {
+    padding-inline: 15px;
+  }
+  #coach {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+    align-items: start;
+    padding: 12px;
+  }
+  #stepIndex {
+    padding: 6px;
+    font-size: 11px;
+  }
+  #stepTip {
+    font-size: 12px;
+  }
+  #coach .actions {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  #coach button {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .blank {
+    min-height: 260px;
+  }
+}
+@media (max-height: 630px) {
+  .guideArt {
+    height: 82px;
+  }
+  .tourSymbol,
+  .tourMap {
+    width: 46px;
+    height: 46px;
+  }
+  .intro {
+    padding-block: 14px;
+  }
+  .intro ol,
+  .intro .actions {
+    margin-block: 10px;
+  }
+}
+@media print {
+  #coach,
+  #welcome {
+    display: none !important;
+  }
+}

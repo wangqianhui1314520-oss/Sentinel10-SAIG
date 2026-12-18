@@ -1,0 +1,340 @@
+/* Point selection and review workspace */
+#map {
+  border-top: 1px solid var(--line);
+}
+#markers button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  color: #2c485f;
+  border: 1px solid #c8d6e8;
+  box-shadow: 0 2px 7px #1b396c22;
+  font-size: 13px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+#markers button.on {
+  color: #fff;
+  background: var(--a);
+  border-color: transparent;
+}
+#markers button.on:hover {
+  color: white;
+  background: #124acb;
+}
+#markers b {
+  font: 12px mono;
+  min-width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  color: var(--a);
+  background: var(--pale);
+  border-radius: 5px;
+}
+#markers button:after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  bottom: -21px;
+  left: calc(50% - 7px);
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #597498;
+  box-shadow: 0 0 0 5px #7694bc36;
+}
+#markers button.on:after {
+  background: var(--a);
+  box-shadow:
+    0 0 0 5px #2b69ec42,
+    0 0 0 11px #2b69ec14;
+}
+#legend {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: #ffffffee;
+  color: #4b607c;
+  padding: 5px 9px;
+  font-size: 11px;
+  border-radius: 7px;
+}
+#legend span,
+#all {
+  color: var(--a);
+}
+#all {
+  background: none;
+  border: none;
+}
+#refresh {
+  padding: 9px;
+}
+#refresh.loading svg {
+  opacity: 0.4;
+}
+#photo {
+  background: #102137;
+}
+#record p {
+  overflow-wrap: anywhere;
+}
+#detail .bar {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#photo img,
+#photo svg {
+  height: clamp(215px, 32vh, 445px);
+}
+#list small {
+  white-space: normal;
+}
+#mapcard,
+#queue,
+#detail,
+#report {
+  scroll-margin-top: 12px;
+}
+#desk footer {
+  margin-top: 10px;
+}
+@media (min-width: 921px) and (max-height: 860px) {
+  #desk {
+    padding: 15px 0;
+  }
+  .heading {
+    margin-bottom: 12px;
+  }
+  #cards {
+    margin-bottom: 13px;
+  }
+  #cards button {
+    padding-block: 12px;
+  }
+  #map {
+    height: clamp(168px, 25vh, 213px);
+  }
+  #markers button {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  #record,
+  #trail {
+    padding: 12px 17px;
+  }
+  #record .actions {
+    margin-top: 11px;
+  }
+  #queue {
+    margin-top: 12px;
+  }
+  .bar {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  #photo img,
+  #photo svg {
+    height: 28vh;
+    min-height: 174px;
+  }
+}
+@media (max-width: 740px) {
+  #desk .heading > .row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    width: 100%;
+    gap: 8px;
+  }
+  #sources {
+    grid-column: 1/-1;
+  }
+  #sources button {
+    flex: 1;
+    min-height: 33px;
+  }
+  #day {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 7px;
+  }
+  #refresh {
+    padding: 8px;
+  }
+  #create {
+    padding: 9px 12px;
+  }
+  #list {
+    max-height: 268px;
+  }
+  #markers button {
+    font-size: 11px;
+    padding: 5px 7px;
+    gap: 6px;
+  }
+  #map {
+    height: 195px;
+  }
+  #legend {
+    font-size: 10px;
+  }
+  #queue .bar b {
+    font-size: 13px;
+  }
+  #queue .bar .space {
+    display: none;
+  }
+  #queue #count {
+    margin-right: auto;
+  }
+  #filter,
+  #kind {
+    max-width: 29%;
+  }
+  #record,
+  #trail {
+    padding: 15px;
+  }
+  #detail .bar {
+    padding: 12px;
+  }
+  .bar b {
+    font-size: 14px;
+  }
+  #detail .bar span {
+    font-size: 11px;
+  }
+  .actions button {
+    min-height: 39px;
+  }
+  #record .actions button {
+    min-width: 64px;
+  }
+  #report .row {
+    display: block;
+  }
+  #report .buttons {
+    margin-top: 10px;
+    gap: 5px;
+  }
+  #report .buttons button {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  #report h2 {
+    font-size: 16px;
+  }
+  #report .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #report table,
+  #report tbody,
+  #report td {
+    display: block;
+  }
+  #report tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  #report thead {
+    display: none;
+  }
+  #report td {
+    border: none;
+    padding: 0;
+    flex: 1;
+    color: var(--muted);
+  }
+  #report td:nth-child(3) {
+    flex-basis: 100%;
+    order: 4;
+    color: var(--fg);
+    font-weight: 650;
+  }
+  #report td:nth-child(4) {
+    color: var(--a);
+    text-align: right;
+  }
+  #report td:last-child {
+    flex-basis: 100%;
+    order: 5;
+  }
+}
+@media (max-width: 374px) {
+  #queue .bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #queue #count {
+    text-align: right;
+    justify-self: end;
+    margin-right: 0;
+  }
+  #filter,
+  #kind {
+    max-width: 100% !important;
+  }
+  #markers button {
+    gap: 3px;
+    padding-inline: 4px;
+  }
+  #desk #cards {
+    gap: 4px;
+  }
+}
+@media print {
+  #desk footer {
+    display: none;
+  }
+  #report .pair {
+    display: flex;
+  }
+  #report {
+    overflow: visible;
+  }
+}
+
+/* Keep time, source and point together, even at phone widths. */
+#list small {
+  display: flex;
+  gap: 1px 14px;
+  flex-wrap: wrap;
+}
+#list small > span {
+  white-space: nowrap;
+}
+#desk footer {
+  text-wrap: balance;
+}
+@media screen and (max-width: 740px) {
+  #queue .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+  #queue #count {
+    margin: 0;
+    text-align: right;
+    justify-self: end;
+  }
+  #queue #kind,
+  #queue #filter {
+    width: 100%;
+    max-width: 100%;
+    padding: 7px;
+  }
+  #list small {
+    font-size: 11px;
+  }
+  #record small {
+    display: block;
+    text-wrap: balance;
+  }
+}

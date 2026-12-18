@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN" data-view="studio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>天枢 Sentinel · 统一预警与人工复核</title>
+    <link rel="stylesheet" href="desk.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="map.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="currentColor" d="M18 1 33 9.5v8.8L18 10 3 18.3V9.5z" />
+            <path fill="currentColor" d="m3 22 7.4-4.1 7.6 4.3 7.6-4.3L33 22v4.6L18 35 3 26.6z" />
+            <path fill="currentColor" d="m18 13.2 5.1 3-5.1 2.9-5.1-2.9z" />
+          </svg>
+          <strong>天枢</strong>
+          <span>SENTINEL</span>
+        </div>
+        <nav aria-label="功能导航">
+          <button class="nav active" id="home" data-i="layout-dashboard">复核中心</button>
+          <button class="nav" id="labTab" data-i="photo-scan">图像分析</button>
+          <button class="nav" id="daily" data-i="report-analytics">值班日报</button>
+        </nav>
+        <div class="space"></div>
+        <div class="health">
+          <span class="live">本地运行</span>
+          <time id="clock"></time>
+        </div>
+        <button id="guide" data-i="info-circle" aria-haspopup="dialog">新手引导</button>
+      </div>
+    </header>
+    <main>
+      <section hidden id="lab" aria-label="图像分析">
+        <div class="tools">
+          <div id="tasks" role="group" aria-label="分析任务"></div>
+          <div class="row">
+            <button id="example" data-i="layers-intersect">载入样例</button>
+            <button id="pick" class="primary" data-i="upload">导入图片</button>
+            <input id="uploads" type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden />
+          </div>
+        </div>
+        <div id="columns">
+          <div id="media">
+            <article id="viewer">
+              <div class="bar">
+                <b id="fileLabel"></b>
+                <span id="origin"></span>
+                <div class="space"></div>
+                <label class="toggle">
+                  <input type="checkbox" id="overlay" checked />
+                  检测框
+                </label>
+                <button id="expand" aria-label="放大查看" title="放大查看" data-i="maximize"></button>
+              </div>
+              <div id="stage">
+                <div id="layer"></div>
+                <div id="dragTip" hidden>松开以导入静态图片</div>
+              </div>
+              <div class="bar under">
+                <span id="dims"></span>
+                <div class="space"></div>
+                <span id="progress" role="status"></span>
+                <button id="previous" aria-label="上一张" data-i="chevron-left"></button>
+                <span id="position"></span>
+                <button id="next" aria-label="下一张" data-i="chevron-right"></button>
+                <button id="cancel" hidden data-i="player-stop">停止</button>
+              </div>
+              <div id="film" hidden></div>
+            </article>
+            <article id="targets" hidden>
+              <div class="bar">
+                <b>检测明细</b>
+                <span id="targetCount"></span>
+                <div class="space"></div>
+                <span id="targetInfo">选择目标查看位置</span>
+              </div>
+              <div id="strip" aria-label="目标置信度"></div>
+            </article>
+            <div class="hint" data-i="info-circle"><span id="tip"></span></div>
+          </div>
+          <div id="side">
+            <article id="out">
+              <div class="bar">
+                <b data-i="chart-bar">分析结果</b>
+                <span id="state"></span>
+              </div>
+              <div id="measure"></div>
+              <div id="gauge" hidden><div></div></div>
+              <div id="decision" aria-live="polite">
+                <strong id="summary"></strong>
+                <p id="explain"></p>
+              </div>
+              <div class="actions" id="resultBtns">
+                <button id="commit" disabled>送交复核</button>
+                <button id="export" data-i="download" title="导出整组分析 JSON" disabled>导出结果</button>
+              </div>
+            </article>
+            <article id="controls">
+              <div class="bar">
+                <b data-i="adjustments-horizontal">分析设置</b>
+                <span id="network"></span>
+              </div>
+              <form id="settings">
+                <fieldset id="options">
+                  <label>
+                    点位
+                    <select id="camera">
+                      <option value="A">A · 东门</option>
+                      <option value="B">B · 西门</option>
+                      <option value="C">C · 广场</option>
+                      <option value="D">D · 路口</option>
+                    </select>
+                  </label>
+                  <label id="limitBox">
+                    人数阈值
+                    <input type="number" id="limit" min="1" max="999" value="10" required />
+                  </label>
+                  <label id="timeBox" hidden>
+                    图间隔（秒）
+                    <input type="number" id="interval" step="0.1" min="0.1" max="40" value="1" required />
+                  </label>
+                  <label id="dwellBox" hidden>
+                    持续阈值（秒）
+                    <input type="number" id="dwell" step="0.5" min=".5" max="600" value="10" required />
+                  </label>
+                  <label id="preciseBox" class="toggle">
+                    <input type="checkbox" id="precise" />
+                    分块精检
+                  </label>
+                  <label id="scoreBox">
+                    检测置信度
+                    <output for="score" id="confidence">0.30</output>
+                    <input type="range" id="score" value="30" min="5" max="95" step="1" />
+                  </label>
+                </fieldset>
+                <button type="submit" id="run" class="primary">开始分析</button>
+              </form>
+            </article>
+          </div>
+        </div>
+        <footer>图片仅在本机处理 · 不做人脸识别或身份比对 · 分析结果仅供人工复核</footer>
+      </section>
+      <section id="desk" aria-label="统一预警与人工复核">
+        <div class="heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">T01　/　#10　·　统一预警看板</div>
+            <h1>复核工作台</h1>
+          </div>
+          <div class="row">
+            <div id="sources">
+              <button class="marked" id="real">本机接收</button>
+              <button id="sim">样例演练</button>
+            </div>
+            <input type="date" id="day" aria-label="接收日期" />
+            <button id="refresh" aria-label="刷新" title="刷新" data-i="refresh"></button>
+            <button id="create" class="primary">＋ 人工登记</button>
+          </div>
+        </div>
+        <aside id="coach" hidden aria-label="新手引导步骤">
+          <span id="stepIndex"></span>
+          <div id="stepBody" aria-live="polite">
+            <b id="stepTitle"></b>
+            <p id="stepTip"></p>
+          </div>
+          <div class="actions">
+            <button id="stepNext" class="primary"></button>
+            <button id="stepStop">退出引导</button>
+          </div>
+        </aside>
+        <div id="cards"></div>
+        <div id="workspace">
+          <div class="column">
+            <article id="mapcard">
+              <div class="bar">
+                <b data-i="map-pin">街区点位</b>
+                <span>虚拟街区</span>
+                <div class="space"></div>
+                <button class="text" id="all">全部点位</button>
+              </div>
+              <div id="map">
+                <div id="markers"></div>
+                <div id="legend">
+                  <span>● 选中点位</span>
+                  　 数字为当日提示数
+                </div>
+              </div>
+            </article>
+            <article id="queue">
+              <div class="bar">
+                <b data-i="checklist">提示列表</b>
+                <span id="count"></span>
+                <div class="space"></div>
+                <select id="filter" aria-label="筛选状态">
+                  <option>全部状态</option>
+                  <option>待复核</option>
+                  <option>已确认</option>
+                  <option>误报</option>
+                  <option>已处置</option>
+                </select>
+                <select id="kind" aria-label="筛选来源">
+                  <option value="">全部来源</option>
+                </select>
+              </div>
+              <div id="list"></div>
+            </article>
+          </div>
+          <article id="detail"></article>
+        </div>
+        <section id="report" hidden></section>
+        <footer>仅在本机处理 · 不识别身份 · 所有提示均须人工复核，系统不自动定性或处置</footer>
+      </section>
+    </main>
+    <dialog id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeHelp">
+      <div class="guideArt" aria-hidden="true">
+        <div class="tourMap"><span data-i="map-pin"></span></div>
+        <div class="tourLine"></div>
+        <span data-i="checklist" class="tourSymbol"></span>
+        <div class="tourLine"></div>
+        <span data-i="report-analytics" class="tourSymbol"></span>
+      </div>
+      <div class="intro">
+        <div class="eyebrow">天枢　/　新手引导</div>
+        <h2 id="welcomeTitle">从一条提示到一份日报</h2>
+        <p id="welcomeHelp">用一条东门客流提示，练习核对截图、记录判断，再查看自动更新的值班日报。</p>
+        <ol>
+          <li>定位提示</li>
+          <li>核对截图</li>
+          <li>人工复核</li>
+          <li>查看日报</li>
+        </ol>
+        <p class="privacy" data-i="shield-check">
+          仅在“样例演练”生成 01–09 九个来源的模拟提示。当天重复进入会保留进度，不影响本机接收。
+        </p>
+        <p id="guideError" role="alert" hidden></p>
+        <div class="actions">
+          <button id="skipGuide">跳过引导</button>
+          <button class="primary" id="startGuide" autofocus>
+            开始演练
+            <span data-i="arrow-right"></span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="bar">
+        <b id="dialogTitle"></b>
+        <div class="space"></div>
+        <button id="close">关闭</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div hidden id="toast" role="status"></div>
+    <script src="icons.js"></script>
+    <script src="desk.js"></script>
+    <script src="onboarding.js"></script>
+    <script src="view.js"></script>
+    <script src="lab.js"></script>
+  </body>
+</html>

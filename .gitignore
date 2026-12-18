@@ -1,0 +1,9 @@
+local/
+.local/
+__pycache__/
+*.pyc
+*.log
+*.sqlite*
+*.db*
+exports/
+.ruff_cache/
