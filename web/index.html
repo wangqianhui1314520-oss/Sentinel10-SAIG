@@ -1,8 +1,9 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天枢 · 值班复核中心</title><link rel="stylesheet" href="desk.css"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天枢 · 值班复核中心</title><script src="theme.js"></script><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="theme.css"></head><body>
 <header>
 <div class="brand"><svg viewBox="0 0 32 32"><path d="M16 1 30 9v14l-14 8-14-8V9z M2 9l14 8 14-8M16 17v14M9 5l14 8v8"/></svg><b>天枢</b> <span>SENTINEL</span></div>
 <button class="nav active" id="home">复核中心</button><button class="nav" id="daily">值班日报</button>
 <div class="space"></div><span class="live">本机离线</span><time id="clock"></time>
+<button id="theme" type="button" aria-label="切换深浅主题" title="切换深浅主题">浅色</button>
 </header>
 <div id="wrap">
 <nav id="nav" hidden><div class="eyebrow">分析工作台</div><div id="modules"></div><div id="tray"><b>共用图组</b><p id="filesInfo">限 02–06 静态图分析，当前页面关闭后释放。</p><button id="choose">选择图片</button><button id="release" hidden>清空</button><input hidden multiple type="file" id="batch" accept=".png,.jpg,.jpeg,.webp"></div><p class="footnote">所有结果仅供人工复核<br>无云端上传 · 无身份比对</p></nav>
