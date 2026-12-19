@@ -6,4 +6,4 @@
 - 本地校验 SHA-256：`c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063`。
 - 上游项目 [Apache License 2.0](https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE) 全文见 [detector-apache-2.0.txt](detector-apache-2.0.txt)，分发时随附。
 
-本版实现多类别解码、重叠切片及全图去重，按任务使用行人、车辆和物品等 COCO 类别。该权重用于常规人形检测，并非专用人头密度模型。遮挡、远处小目标、海报和反射均可能带来计数误差；分数是候选框置信度，并不是风险概率。
+本项目自行实现单类候选框解码、重叠切片及全图去重，只使用 COCO 第 0 类 person。该权重用于常规人形检测，并非专用人头密度模型。遮挡、远处小目标、海报和反射均可能带来计数误差；分数是候选框置信度，并不是风险概率。

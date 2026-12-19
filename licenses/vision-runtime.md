@@ -1,6 +1,6 @@
 # T01 离线识别运行环境与许可索引
 
-Windows x64 版本：使用本机 TideWatch 中的 CPython 3.12.14、识别必要依赖和原版 YOLOX-S 权重，不含其服务、网页、样例图片、视频或用户数据。本目录下的 [detector-source.md](detector-source.md) 记录了权重、来源及校验值；[detector-apache-2.0.txt](detector-apache-2.0.txt) 是上游项目许可全文。本版检测代码支持多类 COCO 目标，开启整图与重叠切片检测，关闭 ONNX Runtime 遥测。
+Windows x64 版本：使用本机 TideWatch 中的 CPython 3.12.14、识别必要依赖和原版 YOLOX-S 权重，不含其服务、网页、样例图片、视频或用户数据。本目录下的 [detector-source.md](detector-source.md) 记录了权重、来源及校验值；[detector-apache-2.0.txt](detector-apache-2.0.txt) 是上游项目许可全文。复用的检测代码只针对 COCO person 类，开启整图与重叠切片检测，关闭 ONNX Runtime 遥测。
 
 运行时通过 `runtime/python312._pth` 仅加载随附目录和项目根目录。建议使用 `runtime/python.exe -I -B -X utf8 vision.py`。不需要安装 Python 或 pip；重建环境所需 Python 包版本见 [requirements-vision.txt](../requirements-vision.txt)。
 

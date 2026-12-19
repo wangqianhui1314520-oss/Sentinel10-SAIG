@@ -1,0 +1,6 @@
+9 simulated records; map -> list -> still -> map: PASS
+confirm -> close -> reload -> reopen -> dismiss: PASS
+automatic daily report, JSON and CSV history: PASS
+390px and 1530px layout: PASS
+manual evidence, separation from simulations: PASS
+external requests=0; page errors=0
